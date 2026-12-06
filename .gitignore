@@ -1,22 +1,20 @@
-# R session files and user-local settings
 .Rhistory
 .RData
 .Ruserdata
 .Rproj.user/
 .Renviron
-# Generated working outputs and checkpoints (archived summaries belong in results/)
+.env
+.env.*
 **/outputs/
 **/outputs_pilot/
 **/checkpoints/
-# Local secrets and temporary files
-.env
-.env.*
+simulation/R2_*outputs*/
+simulation/ASMBI_revision_glmmTMB_outputs/
+simulation/presentation/data/
+simulation/presentation/R2_tables_figures_R/
+simulation/DPIT_verify_*.csv
+simulation/DPIT_residuals_*.csv
 *.tmp
 *.log
 .DS_Store
 Thumbs.db
-# LaTeX intermediates
-*.aux
-*.blg
-*.out
-*.synctex.gz

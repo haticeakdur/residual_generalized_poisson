@@ -1,19 +1,54 @@
-# Residual diagnostics for generalized Poisson regression
+# A Residual Diagnostic Framework for Generalized Poisson Regression Models with an Application to Occupational Accident Counts
 
-Companion research repository for *A Residual Diagnostic Framework for Generalized Poisson Regression Models with an Application to Occupational Accident Counts*.
+R code accompanying the manuscript by Hatice Tül Kübra Akdur. The code implements six GP residual diagnostics (Pearson, RQR, AQR, LAP, Anscombe-type and DPIT), equidispersion tests, simulation studies and an occupational accident application.
 
-## Repository status
+## Requirements
 
-This branch is a staging area for the second revision (R2). The complete R2 reproducibility package has not yet been imported. The existing application script is the earlier version and should not be used to reproduce the revised application or its bootstrap results.
+R 4.5.1; packages: `glmmTMB`, `TMB`, `Matrix`, `dplyr`, `tidyr`, `purrr`, `readr`, `ggplot2`.
 
-## Available files
+The residual simulations used glmmTMB 1.1.15.2, TMB 1.9.25 and dplyr 1.2.1. The original test simulations and application used glmmTMB 1.1.15, TMB 1.9.23 and dplyr 1.1.4. Use matching package versions when reproducing numerical results.
 
-- [auva](auva): original application script, retained at its existing path for backward compatibility.
-- [legacy/auva.R](legacy/auva.R): identical archived copy with an R file extension.
-- [Reproducibility guide](docs/REPRODUCIBILITY.md): instructions for the available version and requirements for the R2 import.
+## Application
 
-## Planned R2 organization
+Download or clone the repository. From its root, run:
 
-The revised package will separate simulation scripts, application scripts and the fixed input dataset, archived numerical results, software environment records, and documentation linking outputs to the manuscript. The numerical results and code will be imported together from the verified analysis package, rather than reconstructed from the manuscript.
+```r
+setwd("app")
+source("run_app.R")
+```
 
-The full manuscript, referee reports, private correspondence, and temporary computation files are not part of this repository.
+The script reads the included 2024 AUVA data and fits Poisson, NB1, NB2 and GP models. It computes the six residual diagnostics and conducts two fixed-design parametric bootstraps (2,000 attempts each). Outputs are written to `app/outputs/`. Set `MODE <- 'PILOT'` in the script for a small trial run (separate outputs).
+
+Data source and licence: [app/data/README.md](app/data/README.md).
+
+## Simulation
+
+Open a fresh R session with the working directory set to `simulation/`.
+
+```r
+source("R2_00_verify_patch.R")
+source("R2_01_simulation.R")
+source("R2_04_matched_sensitivity.R")
+source("R2_05_DPIT_endpoint_sensitivity.R")
+source("R2_03_MCSE.R")
+```
+
+The first script checks the supplied diagnostic test case. In the simulation script, use `MODE <- 'PILOT'` for a trial or `MODE <- 'FULL'` for all 84 settings with 5,000 replications each. Run both sensitivity scripts only after FULL finishes, using the same software environment. The endpoint analysis checks the original exclusion count and should not be forced to pass if a different environment produces different results. The MCSE script uses the two supplied test/fit summary inputs and requires no refitting.
+
+Results are saved in the respective output folders under `simulation/`. Interrupted runs can resume from their checkpoints if code and settings remain unchanged.
+
+To rerun the equidispersion-test simulations, use the original simulation script in [simulation/legacy/](simulation/legacy/), in a separate session with the corresponding software versions. Its residual results are not the main residual study.
+
+## Tables and figures
+
+After completing the simulations, run the presentation script in `simulation/presentation/`. First, from `simulation/`, run:
+
+```r
+source("prepare_presentation.R")
+setwd("presentation")
+source("R2_06_generate_tables_figures.R")
+```
+
+This prepares the required CSV inputs from the completed analyses and generates LaTeX tables and PDF figures in `presentation/R2_tables_figures_R/`. The generator does not refit models. It checks the reported full-run counts; layout may differ from the manuscript.
+
+Please cite the associated manuscript when using the code. The AUVA data licence does not apply to the R code.
