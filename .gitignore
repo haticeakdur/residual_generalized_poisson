@@ -1,0 +1,22 @@
+# R session files and user-local settings
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+# Generated working outputs and checkpoints (archived summaries belong in results/)
+**/outputs/
+**/outputs_pilot/
+**/checkpoints/
+# Local secrets and temporary files
+.env
+.env.*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+# LaTeX intermediates
+*.aux
+*.blg
+*.out
+*.synctex.gz
